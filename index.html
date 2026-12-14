@@ -109,10 +109,10 @@
 }
 </script>
 
-<!-- ═══ FONTS (Inter) ═══ -->
+<!-- ═══ FONTS (Sora + DM Sans) ═══ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- ═══ GOOGLE ANALYTICS ═══ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PX3NG53P08"></script>
@@ -159,13 +159,15 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--paper);
     color: var(--ink);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
+
+  h1, h2, h3, h4, h5, h6, .brand { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 
   a { color: inherit; text-decoration: none; }
 
@@ -313,7 +315,7 @@
   .sec-head p { font-size: 1.08rem; color: var(--ink-soft); margin-top: 14px; }
 
   /* Product cards — 2x2 grid, fixed order */
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .card {
     background: var(--paper-raised); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 26px;
@@ -360,6 +362,21 @@
   .soon-card h3 { font-size: 1rem; font-weight: 600; }
   .soon-card small { font-size: 0.78rem; color: var(--ink-faint); }
 
+  /* FROM THE BLOG */
+  .blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .blog-card { display: flex; flex-direction: column; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+  .blog-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .blog-thumb { height: 60px; display: flex; align-items: center; padding: 0 22px; background: var(--teal-tint); color: var(--teal-deep); }
+  .blog-thumb svg { width: 24px; height: 24px; }
+  .blog-body { padding: 20px 22px 22px; }
+  .blog-meta { display: flex; gap: 10px; align-items: center; font-size: 0.78rem; color: var(--ink-faint); margin-bottom: 10px; }
+  .blog-tag { background: var(--wash); color: var(--ink-soft); font-weight: 600; padding: 3px 9px; border-radius: 100px; }
+  .blog-card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 8px; line-height: 1.25; }
+  .blog-card p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 16px; }
+  .blog-read { font-size: 0.9rem; font-weight: 600; color: var(--teal-deep); display: inline-flex; align-items: center; gap: 6px; }
+  .blog-read svg { width: 15px; height: 15px; transition: transform .18s ease; }
+  .blog-card:hover .blog-read svg { transform: translateX(3px); }
+
   /* COFFEE */
   .coffee { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 34px; box-shadow: var(--shadow-sm); }
   .coffee .chip { width: 56px; height: 56px; border-radius: 15px; background: #F6EADB; color: var(--amber); }
@@ -385,7 +402,7 @@
   .m-menu { display: none; }
   @media (max-width: 920px) {
     .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-    .why-grid, .steps, .soon-grid { grid-template-columns: 1fr 1fr; }
+    .cards, .why-grid, .steps, .soon-grid { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
   }
   @media (max-width: 680px) {
@@ -446,6 +463,10 @@
               <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2.5"/></svg></span>
               <div><h4>Video to GIF</h4><p>Convert video to GIF in seconds</p></div>
             </a>
+            <a class="mega-item" href="/invoice-generator" role="menuitem">
+              <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h3"/></svg></span>
+              <div><h4>Invoice Generator</h4><p>Build and download invoice PDFs</p></div>
+            </a>
           </div>
         </div>
       </div>
@@ -472,6 +493,7 @@
   <a href="/linkedin-post-copier">LinkedIn Post Copier</a>
   <a href="/twitter-thread-reader">Twitter Thread Reader</a>
   <a href="/video-to-gif">Video to GIF Converter</a>
+  <a href="/invoice-generator">Invoice Generator</a>
   <div class="m-head">More</div>
   <a href="/blog">Blog</a>
   <a href="/about">About</a>
@@ -483,9 +505,9 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="hero-flag"><span class="dot"></span>Now live. <b>Four free tools</b> in one place</span>
+      <span class="hero-flag"><span class="dot"></span>Now live. <b>Five free tools</b> in one place</span>
       <h1>Free online tools for your career and <em>social media</em></h1>
-      <p class="hero-sub">CopySocial brings together the tools job seekers and creators reach for every day. Check your resume, copy LinkedIn posts, read Twitter threads and convert video to GIF in one fast place.</p>
+      <p class="hero-sub">CopySocial brings together the tools job seekers and creators reach for every day. Check your resume, copy LinkedIn posts, read Twitter threads, convert video to GIF and build invoices in one fast place.</p>
       <div class="hero-actions">
         <a href="#tools" class="btn btn-primary">Explore the tools
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -541,7 +563,7 @@
 <section id="tools">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-kicker">Four free tools</div>
+      <div class="sec-kicker">Five free tools</div>
       <h2>Each tool does one job properly</h2>
       <p>No bloated suite to learn. Every tool solves a specific problem you run into often, so you get a result and move on.</p>
     </div>
@@ -592,6 +614,18 @@
         <h3>Video to GIF Converter</h3>
         <p>A video to GIF converter that runs in your browser. Upload a clip, drag to pick the exact moment and convert video to GIF. This online GIF maker handles MP4 to GIF and gives you a shareable GIF from video in seconds.</p>
         <a href="/video-to-gif" class="card-link">Convert a video
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+
+      <!-- 5. Invoice Generator (Live) -->
+      <article class="card">
+        <div class="card-top">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h3"/></svg></span>
+          <span class="cat-pill">Business</span>
+        </div>
+        <h3>Invoice Generator</h3>
+        <p>A free invoice generator that runs in your browser. Add your business and client details, build line items with automatic totals and tax, then download a clean professional PDF. Your invoice data never leaves your device.</p>
+        <a href="/invoice-generator" class="card-link">Create an invoice
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
@@ -675,6 +709,44 @@
   </div>
 </section>
 
+<!-- ======================= FROM THE BLOG ======================= -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-kicker">From the blog</div>
+      <h2>Guides to help you get hired</h2>
+      <p>Practical, no fluff guides on resumes, ATS and LinkedIn from the team behind CopySocial.</p>
+    </div>
+    <div class="blog-grid">
+      <a class="blog-card" href="/blog/how-to-make-ats-friendly-resume">
+        <div class="blog-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">ATS Resume</span><span>10 min read</span></div>
+          <h3>How to Make an ATS Friendly Resume in 2026</h3>
+          <p>A step by step guide to format, keywords and the mistakes that get resumes filtered out before a recruiter ever sees them.</p>
+          <span class="blog-read">Read the guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="blog-card" href="/blog/linkedin-profile-optimization-2026-tips">
+        <div class="blog-thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 14c0-3 2-5 5-5s5 2 5 5v7"/></svg></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-tag">LinkedIn</span><span>12 min read</span></div>
+          <h3>LinkedIn Profile Optimization in 2026</h3>
+          <p>Twelve proven ways to optimize your profile for recruiters, lift your visibility and get hired faster.</p>
+          <span class="blog-read">Read the guide
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <div style="margin-top: 24px;">
+      <a href="/blog" class="btn btn-ghost">See all guides
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= COFFEE ======================= -->
 <section>
   <div class="wrap">
@@ -706,6 +778,7 @@
         <a href="/linkedin-post-copier">LinkedIn Post Copier</a>
         <a href="/twitter-thread-reader">Twitter Thread Reader</a>
         <a href="/video-to-gif">Video to GIF</a>
+        <a href="/invoice-generator">Invoice Generator</a>
       </div>
       <div class="foot-col">
         <h4>Company</h4>
